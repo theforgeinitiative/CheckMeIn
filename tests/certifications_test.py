@@ -7,6 +7,14 @@ class CertificationsTest(CPtest.CPTest):
             self.getPage("/certifications/certify")
         self.assertStatus('200 OK')
 
+    def test_certify_requires_member(self):
+        # The member placeholder is a disabled option, so without `required`
+        # the form submits no member_id and the server returns an error page.
+        with self.patch_session():
+            self.getPage("/certifications/certify")
+        self.assertStatus('200 OK')
+        self.assertInBody('<select name="member_id" required>')
+
     def test_invalid_certify(self):
         with self.patch_session_none():
             self.getPage("/certifications/certify")
