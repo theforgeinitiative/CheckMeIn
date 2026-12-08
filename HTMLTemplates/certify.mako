@@ -15,7 +15,7 @@ ${self.logo()}<br/>
     <legend>Add Tool Certification</legend>
     <table>
       <tr><td>Who to certify:</td>
-      <td><select name="member_id">
+      <td><select name="member_id" required>
           <option disabled selected value> -- select a member -- </option>
         % for member in members_in_building:
             <option value="${member[1]}">${member[0]} (${member[1]})</option>
