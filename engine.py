@@ -13,6 +13,11 @@ from devices import Devices
 from unlocks import Unlocks
 from logEvents import LogEvents
 from config import Config
+import sqliteTypes
+
+# Replace sqlite3's deprecated default date/time handling before any
+# connection is opened (see sqliteTypes.py).
+sqliteTypes.register()
 
 SCHEMA_VERSION = 16
 
